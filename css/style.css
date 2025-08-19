@@ -1,0 +1,497 @@
+/* style.css */
+
+/* ------------------- */
+/* Variáveis e Estilos Globais */
+/* ------------------- */
+:root {
+    --primary-color: #10B981;
+    /* Verde principal dos botões */
+    --dark-bg: #1C1C1C;
+    /* Fundo escuro das seções */
+    --dark-bg-secondary: #2D2D2D;
+    /* Fundo um pouco mais claro */
+    --text-light: #FFFFFF;
+    /* Texto branco */
+    --text-gray: #D1D5DB;
+    /* Texto cinza claro */
+    --font-family: 'Roboto', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    text-align: center;
+}
+
+.container {
+    padding: 0 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 700;
+}
+
+p {
+    color: var(--text-gray);
+    line-height: 1.6;
+}
+
+
+/* ------------------- */
+/* Botões (Componentes reutilizáveis) */
+/* ------------------- */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.btn-large {
+    padding: 16px 32px;
+    font-size: 1.1rem;
+}
+
+.btn-secondary {
+    background-color: var(--text-light);
+    color: #333;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-light);
+    border: 2px solid var(--text-light);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+
+/* ------------------- */
+/* Estilos das Seções */
+/* ------------------- */
+
+/* 1. Cabeçalho */
+.header {
+    background-color: var(--dark-bg);
+    /* Fundo sólido */
+    /* position: static; (não é mais 'fixed') */
+    z-index: 100;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+
+/* 2. Seção Hero */
+/* E remova o background-image da regra .hero */
+.hero {
+    /* background: url('../img/Imagem 1.png') no-repeat center center/cover; */
+    /* <<< REMOVA OU COMENTE ESTA LINHA */
+    padding: 150px 20px 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    position: relative;
+    overflow: hidden;
+    /* Garante que o vídeo não vaze */
+}
+
+/* Estilo para o vídeo de fundo do Hero */
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 0;
+}
+
+.hero::after {
+    /* Adiciona uma sobreposição escura para melhorar a legibilidade do texto */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+    z-index: 10;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+
+/* 3. Seção de Introdução */
+.intro {
+    background-color: var(--dark-bg);
+    padding: 50px 0;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+}
+
+.features-pills {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.intro-cta-text {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.intro-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+
+/* 4. Seção de Funcionalidades */
+.features {
+    background-color: var(--dark-bg);
+    padding: 50px 0;
+}
+
+.drone-video {
+    max-width: 100%;
+    margin-bottom: 40px;
+}
+
+.feature-item {
+    background-color: var(--dark-bg-secondary);
+    padding: 25px;
+    margin-bottom: 10px;
+}
+
+.feature-item h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+
+/* 5. Seção de Depoimento */
+.testimonial {
+    background: url('../img/Imagem 3.jpg') no-repeat center center/cover;
+    /* <<< SUBSTITUA AQUI pelo nome da sua imagem de fundo */
+    padding: 60px 20px;
+    position: relative;
+}
+
+.testimonial::after {
+    /* Sobreposição escura */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.testimonial-content {
+    z-index: 10;
+    position: relative;
+}
+
+.testimonial-author img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    /* Deixa a imagem redonda */
+    border: 3px solid var(--text-light);
+    margin: 20px 0;
+}
+
+.testimonial h4 {
+    font-size: 1.5rem;
+}
+
+blockquote {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+cite {
+    font-style: normal;
+    color: var(--text-gray);
+    display: block;
+    margin-bottom: 15px;
+}
+
+.stars {
+    color: #FBBF24;
+    /* Amarelo para as estrelas */
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.farms-served {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+
+/* 6. Chamada Final */
+.final-cta {
+    background-color: var(--dark-bg);
+    padding: 50px 0;
+}
+
+.final-cta-title {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+
+
+/* 7. Contato e Formulário */
+.contact {
+    padding: 50px 0;
+    background-color: #000;
+}
+
+.contact-info {
+    margin-bottom: 30px;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.form-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* ======================================= */
+/* ESTILOS PARA DESKTOP (Telas > 1024px)   */
+/* SUBSTITUA O BLOCO ANTIGO POR ESTE         */
+/* ======================================= */
+@media screen and (min-width: 1024px) {
+
+    /* Ajustes Gerais */
+    .container {
+        max-width: 1200px;
+    }
+
+    /* 1. Cabeçalho com Navegação */
+    .header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .main-nav {
+        display: flex;
+        gap: 30px;
+    }
+
+    .main-nav a {
+        color: var(--text-light);
+        text-decoration: none;
+        font-weight: 700;
+        padding: 10px;
+    }
+
+    /* 2. Seção de Funcionalidades em Grade */
+    .features .container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .drone-video,
+    .drone-image {
+        grid-column: 1 / -1;
+        justify-self: center;
+        max-width: 80%;
+    }
+
+    /* 3. Seção de Depoimento em Colunas (CORRIGIDO) */
+    .testimonial {
+        /* Garante que a imagem de fundo apareça */
+        background: url('../img/Imagem 3.jpg') no-repeat center center/cover;
+    }
+
+    .testimonial-content {
+        display: flex;
+        justify-content: space-around;
+        /* Distribui o espaço */
+        align-items: center;
+        gap: 40px;
+        text-align: left;
+    }
+
+    .testimonial-quote-area {
+        flex: 2;
+        /* Dá mais espaço para o texto */
+    }
+
+    .testimonial-author {
+        flex: 0 0 150px;
+        /* Base de 150px, não cresce, não encolhe */
+    }
+
+    .testimonial-author img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .testimonial-stats-area {
+        flex: 1;
+        /* Ocupa o espaço restante */
+        text-align: center;
+    }
+
+    .farms-served {
+        font-size: 1.8rem;
+    }
+
+    /* 4. Layout de Contato Lado a Lado (CORRIGIDO) */
+    .contact-layout {
+        display: flex;
+        align-items: center;
+        padding: 80px 20px;
+        background-color: var(--dark-bg);
+        /* Fundo da seção inteira */
+    }
+
+    .final-cta {
+        flex: 1;
+        text-align: left;
+        padding-right: 40px;
+    }
+
+    .contact {
+        flex: 1;
+        background-color: transparent;
+        /* O fundo agora está no pai */
+        padding: 0;
+    }
+
+    .final-cta .container,
+    .contact .container {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+    }
+
+    .contact-info {
+        text-align: left;
+        margin-top: 30px;
+    }
+
+    /* ======================================= */
+    /* AJUSTES FINOS PARA ALINHAMENTO (DESKTOP)*/
+    /* Adicione este bloco no final do CSS     */
+    /* ======================================= */
+    @media screen and (min-width: 1024px) {
+
+        /* Alinha o conteúdo das colunas do depoimento verticalmente */
+        .testimonial-quote-area,
+        .testimonial-stats-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            /* Garante que a altura seja considerada */
+        }
+
+        /* Alinha as colunas do rodapé pelo topo */
+        .contact-layout {
+            align-items: flex-start;
+            /* Troca 'center' por 'flex-start' */
+        }
+
+        /* Deixa o subtítulo do CTA mais destacado */
+        .final-cta .cta-subtitle {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin: -10px 0 15px 0;
+            /* Ajuste de margem */
+        }
+    }
+}
